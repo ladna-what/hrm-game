@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Remains Management</title>
+<meta name="description" content="A satirical story game for iPhone. You are the new HR Assistant, and every employee needs an answer.">
+<meta property="og:title" content="Human Remains Management">
+<meta property="og:description" content="A satirical story game for iPhone. You are the new HR Assistant, and every employee needs an answer.">
+<link rel="canonical" href="https://ladna-what.github.io/hrm-game/">
+<meta property="og:url" content="https://ladna-what.github.io/hrm-game/">
+<meta property="og:image" content="https://ladna-what.github.io/hrm-game/assets/share.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4f2fa">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<img class="icon" src="assets/apple-touch-icon.png" width="180" height="180" alt="">
+<h1><img src="assets/wordmark-light.svg" width="586" height="174" alt="Human Remains Management"></h1>
+<p class="lead">You are the new HR Assistant at Synerwhel Global Group. Employees write to you with real problems. You have three replies to choose from.</p>
+<p class="status">A story game coming to iPhone in 2027.</p>
+</div>
+<div class="case">
+<div class="from"><span class="initials" aria-hidden="true">JD</span><span><b>James Dallowmere</b><small>Senior Account Manager</small></span></div>
+<p class="msg">Since two colleagues left, I’ve been covering their roles as well as my own. Could we discuss a salary adjustment?</p>
+<div id="choose">
+<h2>Choose a reply</h2>
+<button type="button" data-reaction="Will the reviewers be people I’ve actually worked with?" data-score="+5"><b>Launch a 360° review</b><span>Let’s broaden the feedback pool to ensure a holistic assessment of your contribution.</span></button>
+<button type="button" data-reaction="My current role? I’ve been in it for three years." data-score="+6"><b>Offer development</b><span>We see this as an excellent opportunity to demonstrate readiness for your current role.</span></button>
+<button type="button" data-reaction="So the extra work will become official?" data-score="+4"><b>Formalise the remit</b><span>Let’s formalise your additional responsibilities through a structured development plan.</span></button>
+</div>
+<div id="result" tabindex="-1" style="outline:0" hidden>
+<p class="msg mine" id="reply"></p>
+<p class="msg" id="reaction"></p>
+<p class="closed">Case closed. Company record updated.</p>
+<dl class="report"><div><dt>Leadership approval</dt><dd id="score"></dd></div><div><dt>James’s trust in you</dt><dd class="none">Not in this report</dd></div></dl>
+<button type="button" class="again" id="again">Try another reply</button>
+</div>
+</div>
+</section>
+<section class="shift">
+<div class="wrap">
+<h2>Every case can be closed. That is not the same as solved.</h2>
+<ol class="shots">
+<li><p><b>Open your inbox</b>Each shift brings a new set of employees who need an answer.</p><img src="assets/inbox.jpg" width="720" height="1558" loading="lazy" alt="Game screen: the Day 1 inbox with four cases still to close"></li>
+<li><p><b>Send a reply</b>They read it, and they answer. Some of them come back days later.</p><img src="assets/reaction.jpg" width="720" height="1558" loading="lazy" alt="Game screen: James reacts to being offered a 360 degree review"></li>
+<li><p><b>Read your review</b>The company scores your shift. Look for what the scores leave out.</p><img src="assets/review.jpg" width="720" height="1558" loading="lazy" alt="Game screen: the shift review with four rising company scores"></li>
+</ol>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let last;
+document.querySelectorAll('#choose button').forEach(b=>b.addEventListener('click',()=>{
+  last=b;
+  $('reply').textContent=b.querySelector('span').textContent;
+  $('reaction').textContent=b.dataset.reaction;
+  $('score').textContent=b.dataset.score;
+  $('choose').hidden=true;$('result').hidden=false;$('result').focus({preventScroll:true});
+}));
+$('again').addEventListener('click',()=>{$('result').hidden=true;$('choose').hidden=false;last.focus({preventScroll:true})});
+</script>
+<footer class="wrap">
+<nav aria-label="Site"><a href="support.html">Support and contact</a><a href="privacy.html">Privacy policy</a></nav>
+<p>© 2026 Linda Ginzburg</p>
+<p>Human Remains Management is a fictional satirical game. All characters, organisations and events are fictional. Any resemblance to actual persons, organisations or events is coincidental.</p>
+</footer>
+</body>
+</html>
